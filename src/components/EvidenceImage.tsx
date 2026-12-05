@@ -18,15 +18,21 @@ export function EvidenceImage({
 }: EvidenceImageProps) {
   const [failed, setFailed] = useState(false);
 
+  const resolvedSrc = src
+    ? src.startsWith('/')
+      ? `${import.meta.env.BASE_URL}${src.slice(1)}`
+      : src
+    : undefined;
+
   return (
     <figure className={`w-full ${className}`}>
       <div
         className={`relative w-full overflow-hidden bg-[#07110a] border border-[#173620] ${aspectClass}`}
       >
-        {src && !failed ? (
+        {resolvedSrc && !failed ? (
           <>
             <img
-              src={src}
+              src={resolvedSrc}
               alt={alt}
               referrerPolicy="no-referrer"
               onError={() => setFailed(true)}

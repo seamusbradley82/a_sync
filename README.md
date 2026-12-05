@@ -52,7 +52,14 @@ npm install
 npm run dev
 ```
 
-## Static Build (GitHub Pages / Vercel / Netlify)
+## GitHub Pages Deployment
+
+This repository includes `.github/workflows/deploy-pages.yml`, which automatically runs `npm run build` and publishes the compiled `dist/` bundle whenever you push or commit new `.md` files to `main`.
+
+In your GitHub repository:
+1. Go to **Settings -> Pages**.
+2. Under **Build and deployment -> Source**, select **GitHub Actions** (do not use Jekyll).
+3. Push or commit to `main`—every new Markdown dispatch added to `src/content/stories/` will build and go live automatically.
 
 ```bash
 npm run build
