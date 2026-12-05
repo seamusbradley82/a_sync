@@ -53,7 +53,8 @@ export default function App() {
   const [acceptedMissionIds, setAcceptedMissionIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(ACCEPTED_MISSIONS_KEY);
-      return saved ? (JSON.parse(saved) as string[]) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? (parsed as string[]) : [];
     } catch {
       return [];
     }
@@ -62,7 +63,8 @@ export default function App() {
   const [checkedClues, setCheckedClues] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(CHECKED_CLUES_KEY);
-      return saved ? (JSON.parse(saved) as string[]) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? (parsed as string[]) : [];
     } catch {
       return [];
     }

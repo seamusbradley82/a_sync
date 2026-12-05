@@ -5,24 +5,22 @@ interface HtmlCommentProps {
 }
 
 /**
- * Injects an authentic DOM Comment node (<!-- ... -->) into the rendered HTML tree
- * so players inspecting page elements in DevTools discover unredacted mission truths.
+ * Injects an authentic DOM Comment node (<!-- ... -->) inside a non-visual span
+ * so players inspecting page elements in DevTools discover unredacted mission truths
+ * without mutating parent React-managed sibling trees.
  */
 export function HtmlComment({ text }: HtmlCommentProps) {
   const hostRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const anchor = hostRef.current;
-    const parent = anchor?.parentNode;
-    if (!anchor || !parent || !text.trim()) return;
+    const container = hostRef.current;
+    if (!container || !text.trim()) return;
 
     const commentNode = document.createComment(` ${text.trim()} `);
-    parent.insertBefore(commentNode, anchor);
+    container.replaceChildren(commentNode);
 
     return () => {
-      if (commentNode.parentNode === parent) {
-        parent.removeChild(commentNode);
-      }
+      container.replaceChildren();
     };
   }, [text]);
 

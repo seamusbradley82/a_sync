@@ -25,8 +25,11 @@ export function loadLocalDraftStories(): StoryDispatch[] {
   try {
     const rawJson = localStorage.getItem(LOCAL_DRAFTS_KEY);
     if (!rawJson) return [];
-    const drafts = JSON.parse(rawJson) as Array<{ id: string; rawMarkdown: string }>;
-    return drafts.map((d) => buildStoryFromMarkdown(d.rawMarkdown, d.id, true));
+    const drafts = JSON.parse(rawJson);
+    if (!Array.isArray(drafts)) return [];
+    return drafts.map((d: { id: string; rawMarkdown: string }) =>
+      buildStoryFromMarkdown(d.rawMarkdown, d.id, true)
+    );
   } catch {
     return [];
   }
