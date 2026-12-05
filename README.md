@@ -1,11 +1,59 @@
-<div align="center">
+# @_SYNC // Underground Leak Wire
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An encrypted CRT-styled cyberpunk campaign news portal and mission briefing terminal operated by **@_Sync** (`[@_@]`), built to run statically on GitHub Pages with Markdown-driven stories, contracts, and pre-generated Assets/Fixers.
 
-  <h1>Built with AI Studio</h2>
+## Adding New Missions & Stories on GitHub
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+You do not need a database or external CMS. Every dispatch and playable character is loaded directly from Markdown files inside `src/content/`:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- **Stories & Missions**: `src/content/stories/*.md`
+- **Assets & Fixers**: `src/content/assets/*.md`
 
-</div>
+To publish a new mission or leak on GitHub:
+1. Open `src/content/stories/` in your GitHub repository.
+2. Click **Add file -> Create new file** (e.g., `06-biotech-vault-heist.md`).
+3. Paste the frontmatter template below (or generate one inside the app's **GitHub CMS** view) and commit.
+
+```markdown
+---
+id: mission-06-vault
+slug: biotech-vault-heist
+order: 6
+tier: feature
+category: Active Contract
+headline: "Your Sensationalist Headline Here"
+deck: "One-sentence subhead summarizing the corporate cover-up."
+publishedAt: "2089.12.06 · 01:00 UTC"
+byline: "@_SYNC"
+readTime: "3 min briefing"
+sector: "Sector 2 · Midtown"
+assignmentCode: "ASSIGNMENT 06"
+payout: "25,000 CR"
+threatLevel: "Armed Drones"
+corporateCover: "What the megacorp press release claims."
+syncNote: "What @_Sync noticed in the leaked telemetry."
+clues:
+  - "First clue players can check off during investigation."
+  - "Second clue or contact location."
+---
+
+Write your full dispatch article body in standard Markdown.
+
+<!-- HIDDEN: @_SYNC_UNREDACTED // SECRET TRUTH:
+Write the real hidden GM truth here. It is stripped from the visible page
+and injected directly into the live HTML DOM as a real <!-- ... --> comment
+for players who inspect the page source or browser DevTools! -->
+```
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Static Build (GitHub Pages / Vercel / Netlify)
+
+```bash
+npm run build
+```

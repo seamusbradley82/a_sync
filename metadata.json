@@ -1,0 +1,6 @@
+{
+  "name": "@_SYNC // Underground Leak Wire",
+  "description": "Encrypted underground news terminal operated by @_Sync. Corporate espionage leaks, urban decay dispatches, active street contracts, and pre-generated operative dossiers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
